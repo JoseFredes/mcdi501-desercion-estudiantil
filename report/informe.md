@@ -35,7 +35,7 @@ Este proyecto analiza los registros de 4.424 estudiantes de pregrado de una inst
 
 ### 3.1 Pregunta de investigación
 
-¿Qué diferencias se observan en los antecedentes de ingreso y en el desempeño académico de los dos primeros semestres entre los estudiantes que abandonaron sus estudios, quienes continúan matriculados y quienes se graduaron?
+¿Cómo se diferencian los estudiantes que abandonaron sus estudios, los que siguen matriculados y los que se graduaron, según sus características al ingresar y su rendimiento en los dos primeros semestres?
 
 ### 3.2 Objetivo general
 
