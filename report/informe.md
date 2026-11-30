@@ -35,17 +35,17 @@ Este proyecto analiza los registros de 4.424 estudiantes de pregrado de una inst
 
 ### 3.1 Pregunta de investigación
 
-¿Cómo se diferencian los estudiantes que abandonaron sus estudios, los que siguen matriculados y los que se graduaron, según sus características al ingresar y su rendimiento en los dos primeros semestres?
+¿Qué diferencias se observan entre quienes abandonaron la carrera y quienes se titularon al comparar su puntaje de admisión, las asignaturas que aprobaron en el primer semestre y el estado de pago de sus aranceles?
 
 ### 3.2 Objetivo general
 
-Analizar la relación entre los antecedentes de ingreso, el desempeño académico y el estado académico registrado de los estudiantes, mediante herramientas de estadística descriptiva e inferencial.
+Comparar el puntaje de admisión, el número de asignaturas aprobadas en el primer semestre y el estado de pago de los aranceles entre los estudiantes que abandonaron la carrera y quienes se titularon.
 
 ### 3.3 Objetivos específicos
 
-1. Describir la distribución del estado académico y comparar características de ingreso y desempeño entre los tres grupos de estudiantes.
-2. Estimar la media de al menos tres variables numéricas relevantes y construir intervalos de confianza al 95 % para expresar la incertidumbre de cada estimación.
-3. Evaluar, mediante al menos dos pruebas de hipótesis, si la evidencia respalda las diferencias o asociaciones planteadas y discutir qué implican los resultados para el estudio de la deserción.
+1. Describir el estado académico de los 4.424 estudiantes y comparar el número de asignaturas aprobadas en el primer semestre entre quienes abandonaron la carrera y quienes se titularon.
+2. Estimar, para los estudiantes con desenlace conocido, el puntaje promedio de admisión, la edad promedio al ingreso y la nota promedio del primer semestre, con sus respectivos intervalos de confianza del 95 %.
+3. Evaluar si el puntaje promedio de admisión difiere entre quienes abandonaron y quienes se titularon, y si existe una asociación entre el estado de pago de los aranceles y el abandono.
 
 ## 4. Datos y preparación
 
