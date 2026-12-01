@@ -186,6 +186,16 @@ Para evaluar la sensibilidad del resultado de la sección 7.1, se repitió la pr
 
 Con los datos completos, quienes abandonaron la carrera obtuvieron en promedio 3,83 puntos menos que quienes se titularon (IC del 95 % para la diferencia: −4,81 a −2,85). Con los datos faltantes, la diferencia fue de 3,79 puntos (IC del 95 %: −4,84 a −2,74). En esta simulación, la estimación cambió apenas 0,04 puntos y el intervalo se amplió ligeramente. En ambos escenarios se mantuvo la misma conclusión: el puntaje promedio de admisión fue algo menor entre quienes abandonaron.
 
+## 8. Conclusiones preliminares y próximos pasos
+
+Entre los 3.630 estudiantes con desenlace conocido, el 39,1 % abandonó la carrera. Las diferencias más marcadas se observaron en el avance académico y el estado de pago. Entre quienes aprobaron hasta tres asignaturas en el primer semestre, el 88,3 % abandonó, frente al 11,5 % de quienes aprobaron seis o más. También se observó una mayor proporción de abandono entre quienes tenían aranceles atrasados (94,0 %) que entre quienes estaban al día (30,7 %).
+
+El puntaje de admisión mostró una diferencia menor. Quienes abandonaron ingresaron, en promedio, con cerca de cuatro puntos menos que quienes se titularon, en una escala de 200 puntos. Al repetir la comparación antes y después de simular los datos faltantes, la diferencia estimada cambió solo 0,04 puntos. La conclusión se mantuvo en ambos escenarios.
+
+Para la institución, un momento concreto para evaluar la necesidad de apoyo académico es el cierre del primer semestre, cuando ya se conoce cuántas asignaturas aprobó cada estudiante. Antes de incorporar el atraso en los aranceles como señal temprana, habría que verificar en qué fecha se registró y si esa información estaba disponible antes del abandono.
+
+Estos resultados describen asociaciones observadas en una institución portuguesa y se limitan a estudiantes con desenlace conocido. Como próximo paso, proponemos repetir las comparaciones en distintas cohortes de ingreso, si se dispone de esa información, para evaluar si los patrones se mantienen antes de utilizarlos para orientar tutorías o apoyos financieros.
+
 ## 9. Bibliografía
 
 Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict students’ dropout and academic success* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C5MC89
