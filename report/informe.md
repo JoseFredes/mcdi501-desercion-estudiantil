@@ -180,6 +180,12 @@ La prueba permitió rechazar la hipótesis nula (χ² = 707,0, con 1 grado de li
 
 Esta asociación sugiere que sería útil explorar los antecedentes de pago al estudiar las necesidades de apoyo estudiantil. Para evaluar su utilidad como alerta temprana, primero habría que confirmar que el atraso ya estaba registrado antes de que el estudiante abandonara la carrera. Los datos observacionales tampoco permiten establecer que el atraso haya causado el abandono.
 
+### 7.3 ¿Cuánto cambió el resultado al introducir datos faltantes?
+
+Para evaluar la sensibilidad del resultado de la sección 7.1, se repitió la prueba de Welch con los puntajes de admisión originales de los 3.630 estudiantes con desenlace conocido. Luego se comparó esa estimación con la obtenida al usar los 3.194 puntajes disponibles después de ocultar aleatoriamente el 12 % de los valores.
+
+Con los datos completos, quienes abandonaron la carrera obtuvieron en promedio 3,83 puntos menos que quienes se titularon (IC del 95 % para la diferencia: −4,81 a −2,85). Con los datos faltantes, la diferencia fue de 3,79 puntos (IC del 95 %: −4,84 a −2,74). En esta simulación, la estimación cambió apenas 0,04 puntos y el intervalo se amplió ligeramente. En ambos escenarios se mantuvo la misma conclusión: el puntaje promedio de admisión fue algo menor entre quienes abandonaron.
+
 ## 9. Bibliografía
 
 Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict students’ dropout and academic success* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C5MC89
