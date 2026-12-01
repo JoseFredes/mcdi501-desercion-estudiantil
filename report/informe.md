@@ -27,7 +27,7 @@
 
 ## 2. Introducción y contextualización
 
-La deserción estudiantil plantea un desafío para las instituciones de educación superior: identificar en qué momento de la trayectoria académica puede ser útil ofrecer apoyo a sus estudiantes. Un primer paso es conocer cuántos abandonaron sus estudios y examinar si sus antecedentes o su desempeño académico presentan diferencias respecto de quienes se graduaron o continúan matriculados.
+La deserción estudiantil plantea un desafío para las instituciones de educación superior: identificar en qué momento de la trayectoria académica puede ser útil ofrecer apoyo a sus estudiantes. Un primer paso es describir el estado académico de los 4.424 estudiantes y, entre quienes ya tienen un desenlace conocido, comparar los antecedentes de ingreso y el rendimiento académico de quienes abandonaron la carrera y quienes se titularon.
 
 Este proyecto analiza los registros de 4.424 estudiantes de pregrado de una institución de educación superior de Portugal (Realinho et al., 2021). El conjunto de datos reúne antecedentes disponibles al ingreso, como la edad y la calificación de admisión, junto con información sobre el desempeño durante los dos primeros semestres. Esto permite distinguir las características que la institución podía observar al momento de la matrícula de aquellas que solo pudo conocer una vez iniciados los estudios.
 
