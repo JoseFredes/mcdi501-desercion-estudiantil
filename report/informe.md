@@ -105,6 +105,8 @@ Como muestra la Tabla 1, 1.421 de los 4.424 estudiantes abandonaron la carrera (
 
 El porcentaje de abandono disminuyó a medida que aumentó el número de asignaturas aprobadas. Entre quienes aprobaron hasta tres, casi nueve de cada diez abandonaron la carrera (88,3 %). En el tramo de cuatro a cinco, el porcentaje fue cercano al del conjunto analizado (37,0 % frente a 39,1 %). Entre quienes aprobaron seis o más, bajó al 11,5 %. Esta asociación sugiere que revisar el avance académico al cierre del primer semestre podría ayudar a identificar a estudiantes que requieran apoyo.
 
+La correlación de Spearman entre el número de asignaturas aprobadas en el primer semestre y el abandono fue de −0,616. Para este cálculo, el abandono se codificó como 1 y la titulación como 0. El signo negativo coincide con el patrón de la Tabla 2: entre quienes aprobaron más asignaturas se observó una menor proporción de abandono.
+
 ### 5.3 Edad al ingreso, puntaje de admisión y rendimiento del primer semestre
 
 **Tabla 3**
