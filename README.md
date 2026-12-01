@@ -52,15 +52,20 @@ data/
   README.md                       fuente, cita y licencia del dataset
   raw/cs-training.csv             datos originales de UCI (4.424 × 37, separador ';')
   raw/CHECKSUMS.txt               SHA-256 del archivo original
-  processed/                      se genera al ejecutar el notebook (versión con faltantes MCAR)
+  processed/                      versión con faltantes MCAR (el notebook la lee; si no existe, la genera)
 docs/
   diccionario_variables.md        diccionario de variables con su tipo estadístico
 formativa-1/
   Formativa1_Desercion_Codigo.ipynb   EDA, IC y pruebas de hipótesis (Formativa 1)
   fig_*.png                       figuras generadas por el notebook
+sumativa-1/
+  Sumativa1_Desercion_Codigo.ipynb    EDA, IC y pruebas de hipótesis (Sumativa 1)
+  fig_*.png                       figuras generadas por el notebook
+report/
+  informe.md, informe.pdf         informe técnico de la Sumativa 1
 ```
  
-Próximamente se agregarán las carpetas de la Sumativa 1, Sumativa 2 y Sumativa 3 a medida que avance el curso.
+Las carpetas de la Sumativa 2 y la Sumativa 3 se agregarán a medida que avance el curso.
  
 ## Cómo reproducir
  
@@ -93,12 +98,12 @@ Necesitas **Python 3.10 o superior** y **Git**.
    jupyter lab
    ```
  
-6. Abrir `formativa-1/Formativa1_Desercion_Codigo.ipynb` y ejecutar *Kernel → Restart Kernel and Run All Cells*.
+6. Abrir `formativa-1/Formativa1_Desercion_Codigo.ipynb` o `sumativa-1/Sumativa1_Desercion_Codigo.ipynb` y ejecutar *Kernel → Restart Kernel and Run All Cells*.
    La primera ejecución crea los archivos de `data/processed/` y regenera las figuras `fig_*.png`.
 
 ## Cómo trabajamos
  
-- `main` está protegida: todo cambio entra por pull request con al menos una aprobación.
+- Todo cambio entra a `main` por pull request.
 - Una rama por tema (`f1-notebook`, `docs-readme`, …).
 - Commits en inglés con formato `type(scope): descripción`, por ejemplo `feat(f1): add Formativa 1 notebook`.
 ## Referencias
