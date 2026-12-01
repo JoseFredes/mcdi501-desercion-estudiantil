@@ -1,0 +1,203 @@
+# Informe técnico de avance: deserción estudiantil
+
+## 1. Portada e índice
+
+| Campo | Contenido |
+|---|---|
+| Curso y código | MCDI501 · Estadística Computacional |
+| Programa | Magíster en Ciencia de Datos e Inteligencia Artificial · Universidad Andrés Bello |
+| Título del proyecto | ¿En qué se diferencian quienes abandonan la carrera y quienes se titulan? |
+| Subtítulo | Sumativa 1 · Informe técnico de avance del proyecto |
+| Integrantes | Alejandro Poirier Gómez, Angelo Morales Serrano, José Fredes Acevedo y Valentina Carvajal Jacob (Grupo 6) |
+| Docente responsable | Jean Paul Maidana González |
+| Fecha de entrega | 2 de diciembre de 2026 |
+| Repositorio | [Ver proyecto en GitHub](https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil) |
+
+**Índice**
+
+1. Portada e índice
+2. Introducción y contextualización
+3. Definición de la problemática y objetivos
+4. Datos y preparación
+5. Análisis exploratorio de datos
+6. Estimación puntual e intervalos de confianza
+7. Pruebas de hipótesis
+8. Conclusiones preliminares y próximos pasos
+9. Bibliografía
+
+## 2. Introducción y contextualización
+
+La deserción estudiantil plantea un desafío para las instituciones de educación superior: identificar en qué momento de la trayectoria académica puede ser útil ofrecer apoyo a sus estudiantes. Un primer paso es describir el estado académico de los 4.424 estudiantes y, entre quienes ya tienen un desenlace conocido, comparar los antecedentes de ingreso y el rendimiento académico de quienes abandonaron la carrera y quienes se titularon.
+
+Este proyecto analiza los registros de 4.424 estudiantes de pregrado de una institución de educación superior de Portugal (Realinho et al., 2021). El conjunto de datos reúne antecedentes disponibles al ingreso, como la edad y la calificación de admisión, junto con información sobre el desempeño durante los dos primeros semestres. Esto permite distinguir las características que la institución podía observar al momento de la matrícula de aquellas que solo pudo conocer una vez iniciados los estudios.
+
+## 3. Definición de la problemática y objetivos
+
+### 3.1 Pregunta de investigación
+
+¿Qué diferencias se observan entre quienes abandonaron la carrera y quienes se titularon al comparar su puntaje de admisión, las asignaturas que aprobaron en el primer semestre y el estado de pago de sus aranceles?
+
+### 3.2 Objetivo general
+
+Comparar el puntaje de admisión, el número de asignaturas aprobadas en el primer semestre y el estado de pago de los aranceles entre los estudiantes que abandonaron la carrera y quienes se titularon.
+
+### 3.3 Objetivos específicos
+
+1. Describir el estado académico de los 4.424 estudiantes y comparar el número de asignaturas aprobadas en el primer semestre entre quienes abandonaron la carrera y quienes se titularon.
+2. Estimar, para los estudiantes con desenlace conocido, el puntaje promedio de admisión, la edad promedio al ingreso y la nota promedio del primer semestre, con sus respectivos intervalos de confianza del 95 %.
+3. Evaluar si el puntaje promedio de admisión difiere entre quienes abandonaron y quienes se titularon, y si existe una asociación entre el estado de pago de los aranceles y el abandono.
+
+## 4. Datos y preparación
+
+### 4.1 Fuente y selección de estudiantes
+
+Se utilizó el conjunto de datos *Predict Students’ Dropout and Academic Success* (Realinho et al., 2021). El archivo original contiene 4.424 filas, una por estudiante, y 37 columnas. Para describir la base completa se conservaron los tres estados registrados en la variable `Target`: abandono, matrícula vigente y titulación.
+
+Para comparar el abandono con la titulación se seleccionaron los 3.630 estudiantes con desenlace conocido. De ellos, 1.421 abandonaron la carrera y 2.209 se titularon. Los 794 que seguían matriculados quedaron fuera de esta comparación porque su desenlace aún estaba pendiente. A los registros seleccionados se les agregó la columna `desercion`, con valor 1 para abandono y 0 para titulación.
+
+### 4.2 Tipos de variables
+
+El puntaje de admisión y la nota promedio del primer semestre son variables cuantitativas y se expresan en escalas de 0 a 200 y de 0 a 20, respectivamente. El número de asignaturas aprobadas es un conteo, mientras que la edad al ingreso se registra en años enteros. El estado de pago de los aranceles es una variable categórica que permite comparar dos grupos: estudiantes con sus pagos al día y estudiantes con pagos atrasados.
+
+### 4.3 Calidad de los datos y simulación de valores faltantes
+
+En el archivo original se verificó que las 4.424 filas tenían 37 campos y que no había celdas vacías ni filas exactamente duplicadas.
+
+Para simular datos faltantes completamente al azar (MCAR), se ocultaron 436 puntajes de admisión y 436 notas del primer semestre, aproximadamente el 12 % de cada variable. La selección se realizó al azar con una semilla fija (42), lo que permite reproducirla. Los valores originales se conservaron en un archivo separado.
+
+Después de la simulación quedaron 3.194 valores observados en cada una de esas dos variables. Sus medias se calcularon con los valores disponibles. Para la edad al ingreso y la proporción de abandono se utilizaron los 3.630 estudiantes, ya que ambas variables conservaron todos sus registros.
+
+Los datos y sus definiciones se pueden consultar en el [archivo original](../data/raw/cs-training.csv) y en el [diccionario de variables](../docs/diccionario_variables.md).
+
+## 5. Análisis exploratorio de datos
+
+### 5.1 Distribución de los estudiantes según su estado académico
+
+**Tabla 1**
+
+*Estado académico de los 4.424 estudiantes*
+
+| Estado académico | Número de estudiantes | Porcentaje del total |
+|---|---:|---:|
+| Graduados (`Graduate`) | 2.209 | 49,9 % |
+| Abandonaron sus estudios (`Dropout`) | 1.421 | 32,1 % |
+| Continúan matriculados (`Enrolled`) | 794 | 17,9 % |
+| **Total** | **4.424** | **100 %** |
+
+*Nota.* Frecuencias y porcentajes calculados por el equipo a partir de la variable `Target` del conjunto de datos de Realinho et al. (2021). Los porcentajes se redondearon a un decimal.
+
+Como muestra la Tabla 1, 1.421 de los 4.424 estudiantes abandonaron la carrera (32,1 %). Para comparar el abandono con la titulación se consideraron los 3.630 estudiantes con desenlace conocido, ya que los otros 794 seguían matriculados. En este grupo, los mismos 1.421 casos de abandono representan el 39,1 %. Esta es la proporción de referencia para los análisis siguientes.
+
+### 5.2 Abandono según las asignaturas aprobadas en el primer semestre
+
+**Tabla 2**
+
+*Porcentaje de abandono según el número de asignaturas aprobadas en el primer semestre*
+
+| Asignaturas aprobadas | Estudiantes con desenlace conocido | Estudiantes que abandonaron | Porcentaje de abandono |
+|---|---:|---:|---:|
+| 0 a 3 | 1.035 | 914 | 88,3 % |
+| 4 a 5 | 818 | 303 | 37,0 % |
+| 6 o más | 1.777 | 204 | 11,5 % |
+| **Total** | **3.630** | **1.421** | **39,1 %** |
+
+*Nota.* Elaboración propia a partir de los [datos procesados del proyecto](../data/processed/estudiantes_mcar.csv), basados en Realinho et al. (2021). Cada porcentaje se calculó sobre el total de estudiantes de su fila.
+
+El porcentaje de abandono disminuyó a medida que aumentó el número de asignaturas aprobadas. Entre quienes aprobaron hasta tres, casi nueve de cada diez abandonaron la carrera (88,3 %). En el tramo de cuatro a cinco, el porcentaje fue cercano al del conjunto analizado (37,0 % frente a 39,1 %). Entre quienes aprobaron seis o más, bajó al 11,5 %. Esta asociación sugiere que revisar el avance académico al cierre del primer semestre podría ayudar a identificar a estudiantes que requieran apoyo.
+
+La correlación de Spearman entre el número de asignaturas aprobadas en el primer semestre y el abandono fue de −0,616. Para este cálculo, el abandono se codificó como 1 y la titulación como 0. El signo negativo coincide con el patrón de la Tabla 2: entre quienes aprobaron más asignaturas se observó una menor proporción de abandono.
+
+### 5.3 Edad al ingreso, puntaje de admisión y rendimiento del primer semestre
+
+**Tabla 3**
+
+*Medidas descriptivas de tres variables numéricas en estudiantes con desenlace conocido*
+
+| Variable | Valores observados | Media | Mediana | Desviación estándar |
+|---|---:|---:|---:|---:|
+| Edad al ingreso (años) | 3.630 | 23,46 | 20,00 | 7,83 |
+| Puntaje de admisión (0–200) | 3.194 | 127,18 | 126,50 | 14,59 |
+| Nota promedio del primer semestre (0–20) | 3.194 | 10,61 | 12,40 | 5,01 |
+
+*Nota.* Elaboración propia a partir de los datos de Realinho et al. (2021). Para cada variable se utilizaron los valores disponibles después de la simulación de datos faltantes.
+
+La mitad de los estudiantes tenía 20 años o menos al ingresar. La presencia de estudiantes de mayor edad elevó la media a 23,46 años, por lo que la mediana describe mejor la edad central del grupo. En el puntaje de admisión, la media y la mediana fueron cercanas. En la nota del primer semestre ocurrió lo contrario que con la edad: la media quedó por debajo de la mediana. Entre las 3.194 notas observadas había 554 ceros, que contribuyeron a reducir el promedio.
+
+![Distribución del puntaje de admisión, la edad al ingreso y la nota del primer semestre](../sumativa-1/fig_distribuciones.png)
+
+## 6. Estimación puntual e intervalos de confianza
+
+Para estimar la edad media al ingreso, el puntaje medio de admisión y la nota media del primer semestre, se calculó un intervalo de confianza del 95 % para cada media mediante la distribución t de Student. Se eligió este método porque la desviación estándar poblacional es desconocida y se estima a partir de los datos disponibles.
+
+**Tabla 4**
+
+*Medias estimadas e intervalos de confianza del 95 % para estudiantes con desenlace conocido*
+
+| Variable | Valores observados | Media | IC del 95 % |
+|---|---:|---:|---:|
+| Edad al ingreso (años) | 3.630 | 23,46 | 23,21 a 23,72 |
+| Puntaje de admisión (0–200) | 3.194 | 127,18 | 126,67 a 127,68 |
+| Nota del primer semestre (0–20) | 3.194 | 10,61 | 10,43 a 10,78 |
+
+*Nota.* Cálculos del equipo a partir de los datos de Realinho et al. (2021). Para el puntaje de admisión y la nota del primer semestre se utilizaron los casos que conservaron un valor observado después de simular los datos faltantes.
+
+La edad media estimada fue de 23,46 años. El intervalo entre 23,21 y 23,72 años expresa la incertidumbre sobre ese promedio. Las edades individuales presentaron una dispersión mayor, con una desviación estándar de 7,83 años (Tabla 3). Los resultados corresponden a estudiantes de una institución portuguesa con desenlace académico conocido, lo que limita su generalización a otras instituciones y a quienes aún seguían matriculados.
+
+## 7. Pruebas de hipótesis
+
+### 7.1 ¿Difiere el puntaje de admisión entre quienes abandonaron y quienes se titularon?
+
+Se comparó el puntaje promedio de admisión de ambos grupos mediante una prueba t de Welch bilateral. Se utilizó una prueba bilateral porque interesaba detectar una diferencia en cualquiera de las dos direcciones.
+
+- **Hipótesis nula (H₀).** El puntaje medio de admisión es igual en ambos grupos.
+- **Hipótesis alternativa (H₁).** El puntaje medio de admisión difiere entre los grupos.
+
+Se fijó un nivel de significancia de 0,05 para limitar al 5 % la probabilidad de rechazar la hipótesis nula cuando es verdadera, bajo los supuestos de la prueba. Cada estudiante aportó una observación y pertenecía a un solo grupo. Ambos grupos contaban con más de 1.000 puntajes observados y presentaban una asimetría moderada. La prueba de Levene aportó evidencia de varianzas distintas (p = 0,0009), lo que respalda el uso de Welch, que estima la variabilidad de cada grupo por separado.
+
+El puntaje promedio fue de 124,88 entre quienes abandonaron (n = 1.255) y de 128,66 entre quienes se titularon (n = 1.939). La diferencia estimada fue de −3,79 puntos al restar el promedio de quienes se titularon al de quienes abandonaron (IC del 95 %: −4,84 a −2,74). La prueba de Welch permitió rechazar la hipótesis nula (t = −7,10; p < 0,001).
+
+En promedio, quienes abandonaron ingresaron con cerca de cuatro puntos menos. La magnitud de la diferencia fue pequeña (d de Cohen = −0,26), por lo que conviene interpretar el puntaje de admisión junto con otros antecedentes del estudiante.
+
+### 7.2 ¿Existe una relación entre el pago de aranceles y el abandono?
+
+Se aplicó una prueba de chi-cuadrado de independencia porque ambas variables son categóricas: el estado de pago del arancel (al día o atrasado) y el desenlace académico (abandono o titulación).
+
+- **Hipótesis nula (H₀).** El estado de pago del arancel y el desenlace académico son independientes.
+- **Hipótesis alternativa (H₁).** Existe una asociación entre el estado de pago del arancel y el desenlace académico.
+
+Se mantuvo el nivel de significancia de 0,05 definido en la sección 7.1. Cada estudiante se contabilizó una sola vez. La frecuencia esperada más baja bajo la hipótesis nula fue de aproximadamente 190 estudiantes, por encima del mínimo de 5 considerado para aplicar la prueba.
+
+**Tabla 5**
+
+*Desenlace académico según el estado de pago del arancel*
+
+| Estado de pago | Abandonaron | Se titularon | Total | Porcentaje de abandono |
+|---|---:|---:|---:|---:|
+| Aranceles atrasados | 457 | 29 | 486 | 94,0 % |
+| Aranceles al día | 964 | 2.180 | 3.144 | 30,7 % |
+
+*Nota.* Elaboración propia a partir de los datos de Realinho et al. (2021). El porcentaje de abandono se calculó sobre el total de estudiantes de cada fila.
+
+La prueba permitió rechazar la hipótesis nula (χ² = 707,0, con 1 grado de libertad, p < 0,001). Entre los estudiantes con desenlace conocido, la proporción de abandono fue 3,07 veces la observada entre quienes estaban al día cuando se consideró al grupo con aranceles atrasados (94,0 % frente a 30,7 %).
+
+Esta asociación sugiere que sería útil explorar los antecedentes de pago al estudiar las necesidades de apoyo estudiantil. Para evaluar su utilidad como alerta temprana, primero habría que confirmar que el atraso ya estaba registrado antes de que el estudiante abandonara la carrera. Los datos observacionales tampoco permiten establecer que el atraso haya causado el abandono.
+
+### 7.3 ¿Cuánto cambió el resultado al introducir datos faltantes?
+
+Para evaluar la sensibilidad del resultado de la sección 7.1, se repitió la prueba de Welch con los puntajes de admisión originales de los 3.630 estudiantes con desenlace conocido. Luego se comparó esa estimación con la obtenida al usar los 3.194 puntajes disponibles después de ocultar aleatoriamente el 12 % de los valores.
+
+Con los datos completos, quienes abandonaron la carrera obtuvieron en promedio 3,83 puntos menos que quienes se titularon (IC del 95 % para la diferencia: −4,81 a −2,85). Con los datos faltantes, la diferencia fue de 3,79 puntos (IC del 95 %: −4,84 a −2,74). En esta simulación, la estimación cambió apenas 0,04 puntos y el intervalo se amplió ligeramente. En ambos escenarios se mantuvo la misma conclusión: el puntaje promedio de admisión fue algo menor entre quienes abandonaron.
+
+## 8. Conclusiones preliminares y próximos pasos
+
+Entre los 3.630 estudiantes con desenlace conocido, el 39,1 % abandonó la carrera. Las diferencias más marcadas se observaron en el avance académico y el estado de pago. Entre quienes aprobaron hasta tres asignaturas en el primer semestre, el 88,3 % abandonó, frente al 11,5 % de quienes aprobaron seis o más. También se observó una mayor proporción de abandono entre quienes tenían aranceles atrasados (94,0 %) que entre quienes estaban al día (30,7 %).
+
+El puntaje de admisión mostró una diferencia menor. Quienes abandonaron ingresaron, en promedio, con cerca de cuatro puntos menos que quienes se titularon, en una escala de 200 puntos. Al repetir la comparación antes y después de simular los datos faltantes, la diferencia estimada cambió solo 0,04 puntos. La conclusión se mantuvo en ambos escenarios.
+
+Para la institución, un momento concreto para evaluar la necesidad de apoyo académico es el cierre del primer semestre, cuando ya se conoce cuántas asignaturas aprobó cada estudiante. Antes de incorporar el atraso en los aranceles como señal temprana, habría que verificar en qué fecha se registró y si esa información estaba disponible antes del abandono.
+
+Estos resultados describen asociaciones observadas en una institución portuguesa y se limitan a estudiantes con desenlace conocido. Como próximo paso, proponemos repetir las comparaciones en distintas cohortes de ingreso, si se dispone de esa información, para evaluar si los patrones se mantienen antes de utilizarlos para orientar tutorías o apoyos financieros.
+
+## 9. Bibliografía
+
+Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict students’ dropout and academic success* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C5MC89
