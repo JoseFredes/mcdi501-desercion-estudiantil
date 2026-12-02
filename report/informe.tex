@@ -164,12 +164,15 @@ Realinho et al. (2021). Los porcentajes se redondearon a un decimal.\par}
 \end{minipage}
 \end{center}
 
-Como muestra la Tabla~\ref{tab:estado-academico}, 1.421 de los 4.424
-estudiantes abandonaron la carrera (32,1\,\%). Para comparar el abandono
-con la titulación se consideraron los 3.630 estudiantes con desenlace
-conocido, ya que los otros 794 seguían matriculados. En este grupo, los
-mismos 1.421 casos de abandono representan el 39,1\,\%. Esta es la
-proporción de referencia para los análisis siguientes.
+De los 4.424 estudiantes de la Tabla~\ref{tab:estado-academico},
+1.421 abandonaron la carrera (32,1\,\%). Para comparar el abandono
+con la titulación, se excluyeron los 794 estudiantes que seguían
+matriculados, pues su desenlace aún estaba pendiente. La muestra de
+análisis quedó formada por 3.630 estudiantes: 2.209 se graduaron
+(60,9\,\%, código 0) y 1.421 abandonaron (39,1\,\%, código 1).
+El porcentaje de abandono pasa de 32,1\,\% a 39,1\,\% porque los
+mismos 1.421 casos se calculan sobre un grupo más pequeño.
+El panel (a) de la Figura~\ref{anexo:panorama}1 muestra esta distribución.
 
 \subsection{Abandono según las asignaturas aprobadas en el primer semestre}
 
@@ -184,22 +187,21 @@ en el primer semestre}\par
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \toprule
 Asignaturas aprobadas
-& \shortstack[r]{Estudiantes con\\desenlace conocido}
+& \shortstack[r]{Estudiantes\\graduados}
 & \shortstack[r]{Estudiantes que\\abandonaron}
 & \shortstack[r]{Porcentaje de\\abandono} \\
 \midrule
-0 a 3   & 1.035 & 914 & 88,3\,\% \\
-4 a 5   &   818 & 303 & 37,0\,\% \\
-6 o más & 1.777 & 204 & 11,5\,\% \\
+0 a 3   &   121 & 914 & 88,3\,\% \\
+4 a 5   &   515 & 303 & 37,0\,\% \\
+6 o más & 1.573 & 204 & 11,5\,\% \\
 \midrule
-\textbf{Total} & \textbf{3.630} & \textbf{1.421} & \textbf{39,1\,\%} \\
+\textbf{Total} & \textbf{2.209} & \textbf{1.421} & \textbf{39,1\,\%} \\
 \bottomrule
 \end{tabularx}
 
 \smallskip
 {\small\textit{Nota.} Elaboración propia a partir de los datos procesados
-del proyecto, basados en Realinho et al. (2021). Cada porcentaje se
-calculó sobre el total de estudiantes de su fila.\par}
+del proyecto, basados en Realinho et al. (2021). En cada fila, el porcentaje de abandono se calculó dividiendo el número de estudiantes que abandonaron por la suma de quienes se graduaron y quienes abandonaron.\par}
 \end{minipage}
 \end{center}
 
@@ -211,6 +213,10 @@ a cinco, el porcentaje fue cercano al del conjunto analizado
 bajó al 11,5\,\%. Esta asociación sugiere que revisar el avance académico
 al cierre del primer semestre podría ayudar a identificar a estudiantes
 que requieran apoyo.
+
+El gráfico del Anexo~\ref{anexo:rendimiento} permite apreciar la diferencia
+dentro del tramo de cuatro a cinco asignaturas: el abandono fue del
+55\,\% entre quienes aprobaron cuatro y del 27\,\% entre quienes aprobaron cinco.
 
 La correlación de Spearman entre el número de asignaturas aprobadas en
 el primer semestre y el abandono fue de $-0{,}616$. Para este cálculo,
@@ -255,17 +261,8 @@ ocurrió lo contrario que con la edad: la media quedó por debajo de la
 mediana. Entre las 3.194 notas observadas había 554 ceros, que contribuyeron
 a reducir el promedio.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\refstepcounter{figure}\label{fig:distribuciones}
-\textbf{Figura \thefigure}\par
-\textit{Distribución del puntaje de admisión, la edad al ingreso y la
-nota del primer semestre}\par
-\smallskip
-
-\includegraphics[width=0.7\linewidth]{../sumativa-1/fig_distribuciones.png}
-\end{minipage}
-\end{center}
+La Figura C1 del Anexo~\ref{anexo:distribuciones} muestra la distribución
+de las tres variables resumidas en la Tabla~\ref{tab:descriptivos}.
 
 \subsection{Variables binarias y correlaciones de Spearman}
 
@@ -300,30 +297,31 @@ frente a 34,5\,\%) y en la beca: entre los becados abandonó el
 13,8\,\%, frente al 48,4\,\% de los demás. Entre los hombres abandonó
 el 56,1\,\%, frente al 30,2\,\% de las mujeres.
 
-Para resumir la relación de las variables cuantitativas con el abandono
-se calculó la correlación de Spearman entre 14 variables
-(Figura~\ref{fig:correlacion}). Se eligió esta medida porque la mayoría
-son conteos o tienen distribuciones asimétricas, y al basarse en rangos
-no exige normalidad ni se distorsiona con valores extremos. Las
-asociaciones más fuertes con el abandono fueron negativas y
-correspondieron al rendimiento académico: asignaturas aprobadas del
-segundo ($-0{,}67$) y del primer semestre ($-0{,}62$), y notas del
-segundo ($-0{,}59$) y del primer semestre ($-0{,}52$). La edad al
-ingreso se asoció positivamente ($+0{,}32$) y el puntaje de admisión lo
-hizo débilmente ($-0{,}13$). El desempleo, la inflación y el PIB
-prácticamente no mostraron asociación ($|\rho| < 0{,}07$).
+La Figura D1 del Anexo~\ref{anexo:bivariado} muestra cómo varió el
+abandono según la edad al ingreso y el puntaje de admisión. Entre
+quienes ingresaron con 17 a 19 años, abandonó el 25,2\,\%. La
+proporción más alta se observó en el tramo de 25 a 34 años
+(67,1\,\%) y llegó al 60,9\,\% entre quienes ingresaron con 35 años
+o más. Al agrupar a los estudiantes por puntaje de admisión, el
+abandono fue del 48,8\,\% en el cuartil de menor puntaje y del
+34,4\,\% en el de mayor puntaje, una diferencia de 14,4 puntos
+porcentuales.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\refstepcounter{figure}\label{fig:correlacion}
-\textbf{Figura \thefigure}\par
-\textit{Matriz de correlaciones de Spearman entre variables
-cuantitativas y el abandono}\par
-\smallskip
+La Figura E1 del Anexo~\ref{anexo:correlaciones} muestra las correlaciones
+de Spearman entre 14 variables numéricas. La asociación entre el número
+de asignaturas aprobadas en el primer y el segundo semestre fue de
+$0{,}91$. Esto indica que quienes aprobaron más asignaturas en el primer
+semestre tendieron también a aprobar más en el segundo. Las notas de
+ambos semestres mostraron un patrón similar ($0{,}79$).
 
-\includegraphics[width=0.45\linewidth]{../sumativa-1/fig_correlacion.png}
-\end{minipage}
-\end{center}
+Por separado, se calculó la correlación de cada variable con el abandono,
+codificado como 1 para quienes abandonaron y 0 para quienes se graduaron.
+Las asociaciones más marcadas correspondieron al número de asignaturas
+aprobadas en el segundo semestre ($-0{,}67$) y en el primero
+($-0{,}62$). El signo negativo indica que el abandono fue menos frecuente
+entre quienes aprobaron más asignaturas. La asociación fue positiva para
+la edad al ingreso ($0{,}32$) y débil para el puntaje de admisión
+($-0{,}13$).
 
 \section{Estimación de parámetros}
 Para estimar la edad media al ingreso, el puntaje medio de admisión y la
@@ -338,13 +336,13 @@ normal de Wald, válida porque tanto $n\hat{p}$ como $n(1-\hat{p})$ superan 10.
 \begin{minipage}{\linewidth}
 \refstepcounter{table}\label{tab:intervalos-medias}
 \textbf{Tabla \thetable}\par
-\textit{Medias estimadas e intervalos de confianza del 95\,\% para
-estudiantes con desenlace conocido}\par
+\textit{Estimaciones puntuales e intervalos de confianza del 95\,\%
+para estudiantes con desenlace conocido}\par
 \smallskip
 
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \toprule
-Variable & \shortstack[r]{Valores\\observados} & Media & IC del 95\,\% \\
+Variable & \shortstack[r]{Valores\\observados} & Estimación & IC del 95\,\% \\
 \midrule
 Edad al ingreso (años)             & 3.630 & 23,46  & 23,21 a 23,72   \\
 Puntaje de admisión (0--200)       & 3.194 & 127,18 & 126,67 a 127,68 \\
@@ -382,10 +380,8 @@ contendría el valor verdadero.
     \item \textit{Edad.} El intervalo es estrecho, pero la distribución es
     muy asimétrica (media 23,5 y mediana 20,0), por lo que el promedio no
     representa bien al estudiante típico.
-    \item \textit{Nota del primer semestre.} Los 554 ceros corresponden a
-    estudiantes sin nota, no a calificaciones reales. Al excluirlos, la
-    media sube a 12,83 (IC del 95\,\%: 12,78 a 12,88; $n = 2.640$). El
-    promedio de 10,61 mezcla, por lo tanto, dos grupos distintos.
+    \item \textit{Nota del primer semestre.} Se registraron 554 notas con valor cero. Al excluirlas, la
+    media sube a 12,83 (IC del 95\,\%: 12,78 a 12,88; $n = 2.640$). La media de 10,61 incluye todos los valores observados y la de 12,83 describe únicamente las notas mayores que cero.
     \item \textit{Qué cubren los intervalos.} Cuantifican el error de
     muestreo, no los sesgos de selección: los datos vienen de una sola
     institución y excluyen a quienes seguían matriculados. Por eso la
@@ -396,8 +392,7 @@ contendría el valor verdadero.
 \subsection{\textquestiondown{}Difiere el puntaje de admisión entre quienes abandonaron y quienes se titularon?}
 \label{sec:welch-admision}
 
-Se comparó el puntaje promedio de admisión de ambos grupos mediante una
-prueba $t$ de Welch bilateral. Se utilizó una prueba bilateral porque
+Se comparó el puntaje promedio de admisión de quienes abandonaron y quienes se titularon mediante la prueba bilateral de Welch (1947), que permite comparar las medias de dos grupos independientes con varianzas distintas. Se utilizó una prueba bilateral porque
 interesaba detectar una diferencia en cualquiera de las dos direcciones.
 
 \begin{itemize}[nosep]
@@ -429,6 +424,8 @@ En promedio, quienes abandonaron ingresaron con cerca de cuatro puntos
 menos. La magnitud de la diferencia fue pequeña ($d$ de Cohen
 $= -0{,}26$), por lo que conviene interpretar el puntaje de admisión
 junto con otros antecedentes del estudiante.
+
+En el panel (a) de la Figura F1 del Anexo~\ref{anexo:hipotesis} se observa que los puntajes de ambos grupos se superponen ampliamente, aunque el promedio es algo mayor entre quienes se titularon.
 
 \subsection{\textquestiondown{}Existe una relación entre el pago de aranceles y el abandono?}
 
@@ -480,6 +477,8 @@ tenían aranceles atrasados abandonó la carrera, frente al 30,7\,\%
 de quienes estaban al día. La proporción de abandono en el grupo
 con atrasos fue 3,07 veces la del grupo con pagos al día.
 
+El panel (b) de la Figura F1 del Anexo~\ref{anexo:hipotesis} muestra esta diferencia.
+
 Esta asociación sugiere que sería útil explorar los antecedentes de
 pago al estudiar las necesidades de apoyo estudiantil. Para evaluar
 su utilidad como alerta temprana, primero habría que confirmar que
@@ -511,7 +510,7 @@ La deserción estudiantil plantea un desafío para las instituciones de
 educación superior: identificar en qué momento de la trayectoria académica
 puede ser útil ofrecer apoyo a sus estudiantes. Este proyecto analiza los
 registros de 4.424 estudiantes de pregrado de una institución de educación
-superior de Portugal (Realinho et al., 2021).
+superior de Portugal (Realinho et al., 2021). En el Instituto Politécnico de Portalegre, estos datos se utilizaron para desarrollar una herramienta que entrega al equipo de tutorías estimaciones del riesgo de abandono y de fracaso académico (Realinho et al., 2022).
 
 La pregunta de investigación fue la siguiente: \textquestiondown{}qué diferencias se observan
 entre quienes abandonaron la carrera y quienes se titularon al comparar su
@@ -571,12 +570,159 @@ el análisis de sensibilidad del puntaje de admisión.
     \item \href{https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil}{Consultar el repositorio del Grupo 6}.
 \end{itemize}
 
+\subsection*{Declaración de uso de inteligencia artificial}
+
+Durante el proyecto, el equipo utilizó Claude (Anthropic) para estudiar contenidos técnicos y organizar tareas, y Gemini (Google) para revisar la redacción y la coherencia del informe. También utilizó ChatGPT (OpenAI) para proponer ajustes en la redacción y presentación de tablas y figuras.
+
 \section{Bibliografía (APA 7)}
 {\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\hangindent=1.27cm
+\hangafter=1
+Realinho, V., Machado, J., Baptista, L., \& Martins, M. V. (2022).
+Predicting student dropout and academic success.
+\textit{Data, 7}(11), Article 146.
+\url{https://doi.org/10.3390/data7110146}\par
+
 \hangindent=1.27cm
 \hangafter=1
 Realinho, V., Vieira Martins, M., Machado, J., \& Baptista, L. (2021).
 \textit{Predict students’ dropout and academic success} [Conjunto de datos].
-UCI Machine Learning Repository. \url{https://doi.org/10.24432/C5MC89}\par}
+UCI Machine Learning Repository.
+\url{https://doi.org/10.24432/C5MC89}\par
+
+\hangindent=1.27cm
+\hangafter=1
+Welch, B. L. (1947). The generalization of ``Student's'' problem when
+several different population variances are involved.
+\textit{Biometrika, 34}(1--2), 28--35.
+\url{https://doi.org/10.1093/biomet/34.1-2.28}\par}
+
+\clearpage
+\appendix
+\section{Distribución de la muestra de análisis y datos faltantes simulados}
+\label{anexo:panorama}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Figura A1}\par
+\textit{Distribución de la muestra de análisis y datos faltantes simulados}\par
+\smallskip
+
+\includegraphics[width=\linewidth]{../sumativa-1/fig_panorama.png}
+
+\smallskip
+{\small\textit{Nota.} El panel (a) presenta a los estudiantes con
+desenlace conocido. El panel (b) muestra el porcentaje de valores
+que el equipo ocultó al azar en el puntaje de admisión y en la nota
+del primer semestre para simular datos faltantes. Elaboración del
+Grupo 6 a partir de Realinho et al. (2021).\par}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Rendimiento académico del primer semestre}
+\label{anexo:rendimiento}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\textbf{Figura B1}\par
+\textit{Porcentaje de abandono según el número de asignaturas aprobadas
+en el primer semestre}\par
+\smallskip
+
+\includegraphics[width=\linewidth]{../formativa-1/fig_desercion_aprobadas.png}
+
+\smallskip
+{\small\textit{Nota.} Elaboración del Grupo 6 para la Formativa 1,
+a partir de los datos de Realinho et al. (2021). La línea discontinua
+indica el porcentaje global de abandono entre los estudiantes con
+desenlace conocido.\par}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Distribución del puntaje de admisión, la edad al ingreso y la nota del primer semestre}
+\label{anexo:distribuciones}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Figura C1}\par
+\textit{Distribución del puntaje de admisión, la edad al ingreso y la
+nota del primer semestre}\par
+\smallskip
+
+\includegraphics[width=\linewidth]{../sumativa-1/fig_distribuciones.png}
+
+\smallskip
+{\small\textit{Nota.} Elaboración del Grupo 6 a partir de los datos de
+Realinho et al. (2021). Se utilizaron los valores disponibles de cada
+variable después de la simulación de datos faltantes.\par}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Abandono según la edad al ingreso y el puntaje de admisión}
+\label{anexo:bivariado}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Figura D1}\par
+\textit{Porcentaje de abandono según la edad al ingreso y el puntaje
+de admisión}\par
+\smallskip
+
+\includegraphics[width=\linewidth]{../sumativa-1/fig_bivariado.png}
+
+\smallskip
+{\small\textit{Nota.} Cada porcentaje se calculó sobre los estudiantes
+del grupo correspondiente. La línea discontinua indica el porcentaje
+de abandono entre los 3.630 estudiantes con desenlace conocido
+(39,1\,\%). Elaboración del Grupo 6 a partir de Realinho et al.
+(2021).\par}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Correlaciones entre variables numéricas}
+\label{anexo:correlaciones}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Figura E1}\par
+\textit{Matriz de correlaciones de Spearman entre 14 variables numéricas}\par
+\smallskip
+
+\includegraphics[width=\linewidth]{../sumativa-1/fig_correlacion.png}
+
+\smallskip
+{\small\textit{Nota.} Cada celda muestra la correlación entre las
+variables indicadas en su fila y columna. Elaboración del Grupo 6
+a partir de Realinho et al. (2021).\par}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Puntaje de admisión y estado de pago de los aranceles}
+\label{anexo:hipotesis}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Figura F1}\par
+\textit{Puntaje de admisión por desenlace académico y porcentaje de
+abandono según el estado de pago de los aranceles}\par
+\smallskip
+
+\includegraphics[width=\linewidth]{../sumativa-1/fig_hipotesis.png}
+
+\smallskip
+{\small\textit{Nota.} En el panel (a), el rombo indica el puntaje medio
+de cada grupo y la línea dentro de cada caja indica la mediana. En el
+panel (b), la línea discontinua indica el porcentaje de abandono en la
+muestra con desenlace conocido (39,1\,\%). Elaboración del Grupo 6 a
+partir de Realinho et al. (2021).\par}
+\end{minipage}
+\end{center}
 
 \end{document}
