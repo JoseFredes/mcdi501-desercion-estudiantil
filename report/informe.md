@@ -125,11 +125,32 @@ La mitad de los estudiantes tenía 20 años o menos al ingresar. La presencia de
 
 ![Distribución del puntaje de admisión, la edad al ingreso y la nota del primer semestre](../sumativa-1/fig_distribuciones.png)
 
-## 6. Estimación puntual e intervalos de confianza
-
-Para estimar la edad media al ingreso, el puntaje medio de admisión y la nota media del primer semestre, se calculó un intervalo de confianza del 95 % para cada media mediante la distribución t de Student. Se eligió este método porque la desviación estándar poblacional es desconocida y se estima a partir de los datos disponibles.
+### 5.4 Variables binarias y correlaciones de Spearman
 
 **Tabla 4**
+
+*Porcentaje de abandono según variables binarias en estudiantes con desenlace conocido*
+
+| Variable (= 1) | % del total | % de abandono si = 1 | % de abandono si = 0 |
+|---|---:|---:|---:|
+| Aranceles al día | 86,6 | 30,7 | 94,0 |
+| Becado | 26,7 | 13,8 | 48,4 |
+| Deudor | 11,4 | 75,5 | 34,5 |
+| Hombre | 34,4 | 56,1 | 30,2 |
+
+*Nota.* Elaboración propia a partir de los datos de Realinho et al. (2021). El porcentaje de abandono se calculó sobre el total de estudiantes de cada categoría (n = 3.630).
+
+Las mayores diferencias se observaron en los aranceles (94,0 %), en la deuda (75,5 % frente a 34,5 %) y en la beca: entre los becados abandonó el 13,8 %, frente al 48,4 % de los demás. Entre los hombres abandonó el 56,1 %, frente al 30,2 % de las mujeres.
+
+Para resumir la relación de las variables cuantitativas con el abandono se calculó la correlación de Spearman entre 14 variables (Figura 2). Se eligió esta medida porque la mayoría son conteos o tienen distribuciones asimétricas, y al basarse en rangos no exige normalidad ni se distorsiona con valores extremos. Las asociaciones más fuertes con el abandono fueron negativas y correspondieron al rendimiento académico: asignaturas aprobadas del segundo (−0,67) y del primer semestre (−0,62), y notas del segundo (−0,59) y del primer semestre (−0,52). La edad al ingreso se asoció positivamente (+0,32) y el puntaje de admisión lo hizo débilmente (−0,13). El desempleo, la inflación y el PIB prácticamente no mostraron asociación (|ρ| < 0,07).
+
+![Matriz de correlaciones de Spearman entre variables cuantitativas y el abandono](../sumativa-1/fig_correlacion.png)
+
+## 6. Estimación puntual e intervalos de confianza
+
+Para estimar la edad media al ingreso, el puntaje medio de admisión y la nota media del primer semestre, se calculó un intervalo de confianza del 95 % para cada media mediante la distribución t de Student. Se eligió este método porque la desviación estándar poblacional es desconocida y se estima a partir de los datos disponibles. El teorema del límite central respalda el método aun cuando las variables son asimétricas. Para la proporción de abandono se utilizó la aproximación normal de Wald, válida porque tanto *n*p̂ como *n*(1 − p̂) superan 10.
+
+**Tabla 5**
 
 *Medias estimadas e intervalos de confianza del 95 % para estudiantes con desenlace conocido*
 
@@ -138,10 +159,19 @@ Para estimar la edad media al ingreso, el puntaje medio de admisión y la nota m
 | Edad al ingreso (años) | 3.630 | 23,46 | 23,21 a 23,72 |
 | Puntaje de admisión (0–200) | 3.194 | 127,18 | 126,67 a 127,68 |
 | Nota del primer semestre (0–20) | 3.194 | 10,61 | 10,43 a 10,78 |
+| Proporción de abandono | 3.630 | 0,3915 | 0,3756 a 0,4073 |
 
-*Nota.* Cálculos del equipo a partir de los datos de Realinho et al. (2021). Para el puntaje de admisión y la nota del primer semestre se utilizaron los casos que conservaron un valor observado después de simular los datos faltantes.
+*Nota.* Cálculos del equipo a partir de los datos de Realinho et al. (2021). Para el puntaje de admisión y la nota del primer semestre se utilizaron los casos que conservaron un valor observado después de simular los datos faltantes. Para la proporción se usó el método de Wald.
 
 La edad media estimada fue de 23,46 años. El intervalo entre 23,21 y 23,72 años expresa la incertidumbre sobre ese promedio. Las edades individuales presentaron una dispersión mayor, con una desviación estándar de 7,83 años (Tabla 3). Los resultados corresponden a estudiantes de una institución portuguesa con desenlace académico conocido, lo que limita su generalización a otras instituciones y a quienes aún seguían matriculados.
+
+La proporción de abandono estimada fue de 0,3915, con un intervalo del 95 % entre 0,3756 y 0,4073: con ese nivel de confianza, entre el 37,6 % y el 40,7 % de los estudiantes con desenlace conocido abandona. El 95 % se refiere al procedimiento y no a este intervalo en particular: si se repitiera el muestreo, ese porcentaje de intervalos contendría el valor verdadero.
+
+**Limitaciones de las estimaciones.**
+
+- *Edad.* El intervalo es estrecho, pero la distribución es muy asimétrica (media 23,5 y mediana 20,0), por lo que el promedio no representa bien al estudiante típico.
+- *Nota del primer semestre.* Los 554 ceros corresponden a estudiantes sin nota, no a calificaciones reales. Al excluirlos, la media sube a 12,83 (IC del 95 %: 12,78 a 12,88; n = 2.640). El promedio de 10,61 mezcla, por lo tanto, dos grupos distintos.
+- *Qué cubren los intervalos.* Cuantifican el error de muestreo, no los sesgos de selección: los datos vienen de una sola institución y excluyen a quienes seguían matriculados. Por eso la proporción de 39,1 % no es la tasa de abandono de toda la cohorte.
 
 ## 7. Pruebas de hipótesis
 
@@ -152,7 +182,7 @@ Se comparó el puntaje promedio de admisión de ambos grupos mediante una prueba
 - **Hipótesis nula (H₀).** El puntaje medio de admisión es igual en ambos grupos.
 - **Hipótesis alternativa (H₁).** El puntaje medio de admisión difiere entre los grupos.
 
-Se fijó un nivel de significancia de 0,05 para limitar al 5 % la probabilidad de rechazar la hipótesis nula cuando es verdadera, bajo los supuestos de la prueba. Cada estudiante aportó una observación y pertenecía a un solo grupo. Ambos grupos contaban con más de 1.000 puntajes observados y presentaban una asimetría moderada. La prueba de Levene aportó evidencia de varianzas distintas (p = 0,0009), lo que respalda el uso de Welch, que estima la variabilidad de cada grupo por separado.
+Se fijó un nivel de significancia de 0,05 para limitar al 5 % la probabilidad de rechazar la hipótesis nula cuando es verdadera, bajo los supuestos de la prueba. Se eligió este valor convencional porque el estudio es exploratorio: un falso positivo no tiene un costo alto y solo orienta las fases siguientes. Cada estudiante aportó una observación y pertenecía a un solo grupo. Ambos grupos contaban con más de 1.000 puntajes observados y presentaban una asimetría moderada. La prueba de Levene aportó evidencia de varianzas distintas (p = 0,0009), lo que respalda el uso de Welch, que estima la variabilidad de cada grupo por separado.
 
 El puntaje promedio fue de 124,88 entre quienes abandonaron (n = 1.255) y de 128,66 entre quienes se titularon (n = 1.939). La diferencia estimada fue de −3,79 puntos al restar el promedio de quienes se titularon al de quienes abandonaron (IC del 95 %: −4,84 a −2,74). La prueba de Welch permitió rechazar la hipótesis nula (t = −7,10; p < 0,001).
 
@@ -167,7 +197,7 @@ Se aplicó una prueba de chi-cuadrado de independencia porque ambas variables so
 
 Se mantuvo el nivel de significancia de 0,05 definido en la sección 7.1. Cada estudiante se contabilizó una sola vez. La frecuencia esperada más baja bajo la hipótesis nula fue de aproximadamente 190 estudiantes, por encima del mínimo de 5 considerado para aplicar la prueba.
 
-**Tabla 5**
+**Tabla 6**
 
 *Desenlace académico según el estado de pago del arancel*
 
