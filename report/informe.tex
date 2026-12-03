@@ -255,7 +255,7 @@ disponibles después de la simulación de datos faltantes.\par}
 
 La mitad de los estudiantes tenía 20 años o menos al ingresar. La presencia
 de estudiantes de mayor edad elevó la media a 23,46 años, por lo que la
-mediana describe mejor la edad central del grupo. En el puntaje de admisión,
+mediana describe mejor la edad central del grupo (Maidana, 2026b). En el puntaje de admisión,
 la media y la mediana fueron cercanas. En la nota del primer semestre
 ocurrió lo contrario que con la edad: la media quedó por debajo de la
 mediana. Entre las 3.194 notas observadas había 554 ceros, que contribuyeron
@@ -328,7 +328,7 @@ Para estimar la edad media al ingreso, el puntaje medio de admisión y la
 nota media del primer semestre, se calculó un intervalo de confianza del
 95\,\% para cada media mediante la distribución $t$ de Student. Se eligió
 este método porque la desviación estándar poblacional es desconocida y se
-estima a partir de los datos disponibles. El teorema del límite central respalda el método aun cuando las
+estima a partir de los datos disponibles (Maidana, 2026a). El teorema del límite central respalda el método aun cuando las
 variables son asimétricas. Para la proporción de abandono se utilizó la aproximación
 normal de Wald, válida porque tanto $n\hat{p}$ como $n(1-\hat{p})$ superan 10.
 
@@ -371,9 +371,9 @@ y a quienes aún seguían matriculados.
 La proporción de abandono estimada fue de 0,3915, con un intervalo del
 95\,\% entre 0,3756 y 0,4073: con ese nivel de confianza, entre el
 37,6\,\% y el 40,7\,\% de los estudiantes con desenlace conocido
-abandona. El 95\,\% se refiere al procedimiento y no a este intervalo en
-particular: si se repitiera el muestreo, ese porcentaje de intervalos
-contendría el valor verdadero.
+abandona. Si se repitiera el muestreo muchas veces bajo los mismos supuestos y se
+construyera un intervalo cada vez, aproximadamente el 95\,\% de esos
+intervalos contendría la proporción poblacional de abandono (Maidana, 2026a).
 
 \textbf{Limitaciones de las estimaciones.}
 \begin{itemize}[nosep]
@@ -580,6 +580,18 @@ Durante el proyecto, el equipo utilizó Claude (Anthropic) para estudiar conteni
 
 \hangindent=1.27cm
 \hangafter=1
+Maidana, J. P. (2026a). \textit{Intervalos de confianza: Cuantificando
+la incertidumbre estadística} [Apunte de cátedra en Jupyter Notebook].
+Universidad Andrés Bello.\par
+
+\hangindent=1.27cm
+\hangafter=1
+Maidana, J. P. (2026b). \textit{Medidas de tendencia central: Media,
+mediana y moda} [Apunte de cátedra en Jupyter Notebook].
+Universidad Andrés Bello.\par
+
+\hangindent=1.27cm
+\hangafter=1
 Realinho, V., Machado, J., Baptista, L., \& Martins, M. V. (2022).
 Predicting student dropout and academic success.
 \textit{Data, 7}(11), Article 146.
@@ -601,6 +613,7 @@ several different population variances are involved.
 
 \clearpage
 \appendix
+\titleformat{\section}{\large\bfseries\color{negro}}{Anexo~\thesection.}{0.5em}{}
 \section{Distribución de la muestra de análisis y datos faltantes simulados}
 \label{anexo:panorama}
 

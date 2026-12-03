@@ -123,7 +123,7 @@ La correlación de Spearman entre el número de asignaturas aprobadas en el prim
 
 *Nota.* Elaboración propia a partir de los datos de Realinho et al. (2021). Para cada variable se utilizaron los valores disponibles después de la simulación de datos faltantes.
 
-La mitad de los estudiantes tenía 20 años o menos al ingresar. La presencia de estudiantes de mayor edad elevó la media a 23,46 años, por lo que la mediana describe mejor la edad central del grupo. En el puntaje de admisión, la media y la mediana fueron cercanas. En la nota del primer semestre ocurrió lo contrario que con la edad: la media quedó por debajo de la mediana. Entre las 3.194 notas observadas había 554 ceros, que contribuyeron a reducir el promedio.
+La mitad de los estudiantes tenía 20 años o menos al ingresar. La presencia de estudiantes de mayor edad elevó la media a 23,46 años, por lo que la mediana describe mejor la edad central del grupo (Maidana, 2026b). En el puntaje de admisión, la media y la mediana fueron cercanas. En la nota del primer semestre ocurrió lo contrario que con la edad: la media quedó por debajo de la mediana. Entre las 3.194 notas observadas había 554 ceros, que contribuyeron a reducir el promedio.
 
 La [Figura C1 del Anexo C](#anexo-c) muestra la distribución de las tres variables resumidas en la Tabla 3.
 
@@ -152,7 +152,7 @@ Por separado, se calculó la correlación de cada variable con el abandono, codi
 
 ## 6. Estimación puntual e intervalos de confianza
 
-Para estimar la edad media al ingreso, el puntaje medio de admisión y la nota media del primer semestre, se calculó un intervalo de confianza del 95 % para cada media mediante la distribución t de Student. Se eligió este método porque la desviación estándar poblacional es desconocida y se estima a partir de los datos disponibles. El teorema del límite central respalda el método aun cuando las variables son asimétricas. Para la proporción de abandono se utilizó la aproximación normal de Wald, válida porque tanto *n*p̂ como *n*(1 − p̂) superan 10.
+Para estimar la edad media al ingreso, el puntaje medio de admisión y la nota media del primer semestre, se calculó un intervalo de confianza del 95 % para cada media mediante la distribución t de Student. Se eligió este método porque la desviación estándar poblacional es desconocida y se estima a partir de los datos disponibles (Maidana, 2026a). El teorema del límite central respalda el método aun cuando las variables son asimétricas. Para la proporción de abandono se utilizó la aproximación normal de Wald, válida porque tanto *n*p̂ como *n*(1 − p̂) superan 10.
 
 **Tabla 5**
 
@@ -169,7 +169,7 @@ Para estimar la edad media al ingreso, el puntaje medio de admisión y la nota m
 
 La edad media estimada fue de 23,46 años. El intervalo entre 23,21 y 23,72 años expresa la incertidumbre sobre ese promedio. Las edades individuales presentaron una dispersión mayor, con una desviación estándar de 7,83 años (Tabla 3). Los resultados corresponden a estudiantes de una institución portuguesa con desenlace académico conocido, lo que limita su generalización a otras instituciones y a quienes aún seguían matriculados.
 
-La proporción de abandono estimada fue de 0,3915, con un intervalo del 95 % entre 0,3756 y 0,4073: con ese nivel de confianza, entre el 37,6 % y el 40,7 % de los estudiantes con desenlace conocido abandona. El 95 % se refiere al procedimiento y no a este intervalo en particular: si se repitiera el muestreo, ese porcentaje de intervalos contendría el valor verdadero.
+La proporción de abandono estimada fue de 0,3915, con un intervalo del 95 % entre 0,3756 y 0,4073: con ese nivel de confianza, entre el 37,6 % y el 40,7 % de los estudiantes con desenlace conocido abandona.Si se repitiera el muestreo muchas veces bajo los mismos supuestos y se construyera un intervalo cada vez, aproximadamente el 95 % de esos intervalos contendría la proporción poblacional de abandono (Maidana, 2026a).
 
 **Limitaciones de las estimaciones.**
 
@@ -239,6 +239,10 @@ Estos resultados describen asociaciones observadas en una institución portugues
 Durante el proyecto, el equipo utilizó Claude (Anthropic) para estudiar contenidos técnicos y organizar tareas, y Gemini (Google) para revisar la redacción y la coherencia del informe. También utilizó ChatGPT (OpenAI) para proponer ajustes en la redacción y presentación de tablas y figuras.
 
 ## 9. Bibliografía
+
+Maidana, J. P. (2026a). *Intervalos de confianza: Cuantificando la incertidumbre estadística* [Apunte de cátedra en Jupyter Notebook]. Universidad Andrés Bello.
+
+Maidana, J. P. (2026b). *Medidas de tendencia central: Media, mediana y moda* [Apunte de cátedra en Jupyter Notebook]. Universidad Andrés Bello.
 
 Realinho, V., Machado, J., Baptista, L., & Martins, M. V. (2022). Predicting student dropout and academic success. *Data, 7*(11), Article 146. https://doi.org/10.3390/data7110146
 
