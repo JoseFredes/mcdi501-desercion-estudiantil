@@ -1,0 +1,4 @@
+parametro,p_ge45_bajo,p_ge45_alto,media_bajo,media_alto,rango_p
+Abandono si al día (p0),0.0015,0.0387,0.377325,0.405332,0.0372
+% de atrasados (s),0.0037,0.0194,0.384197,0.398377,0.0157
+Abandono si atrasado (p1),0.0067,0.0132,0.388382,0.394004,0.0065

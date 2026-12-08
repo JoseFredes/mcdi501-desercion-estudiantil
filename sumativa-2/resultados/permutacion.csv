@@ -1,0 +1,5 @@
+prueba,estadistico_obs,p_parametrico,p_permutacion,p_fisher,p_scipy,max_abs_nula
+Welch (admisión),-7.09906,1.62689e-12,9.999e-05,,0.00019998,4.50962
+χ² aranceles,706.955,9.18912e-156,9.999e-05,9.27198e-168,,15.3638
+MCAR admisión,0.190876,0.662189,0.638736,0.638163,,13.2694
+MCAR nota 1.er sem.,0.509463,0.475372,0.460854,0.464072,,14.8374

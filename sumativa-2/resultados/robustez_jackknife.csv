@@ -1,0 +1,5 @@
+parametro,ee_clasico,ee_bootstrap,ee_jackknife,sesgo_jackknife
+Edad media,0.12997,0.131167,0.129926,2.57856e-11
+Admisión media,0.258295,0.256501,0.258197,0
+Nota 1.er sem. media,0.0887244,0.0885278,0.0886908,0
+Proporción de abandono,0.00810093,0.00810663,0.00810205,-4.029e-13

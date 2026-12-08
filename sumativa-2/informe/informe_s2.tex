@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+
+% ===================== Codificación y fuentes =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% ===================== Página y utilidades ========================
+\usepackage[left=2.3cm,right=2.3cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{array,tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\graphicspath{{../}{../../report/}}
+
+% ===================== Etiquetas en español (sin babel) ===========
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Bibliografía}
+
+% ===================== Escala de grises (sin color) ================
+\definecolor{negro}{RGB}{0,0,0}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{grisclaro}{RGB}{150,150,150}
+\definecolor{fillgray}{RGB}{175,175,175}
+
+% ===================== Hipervínculos (negro) =======================
+\hypersetup{colorlinks=true, linkcolor=negro, urlcolor=negro, citecolor=negro}
+
+% ===================== Estilo de títulos ===========================
+\titleformat{\section}{\large\bfseries\color{negro}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{negro}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.4em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.3em}
+
+% ===================== Pie de página ===============================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{gris}Magíster en Ciencia de Datos e Inteligencia Artificial}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===================== Comandos del docente ========================
+\newcommand{\guia}[1]{{\small\itshape\color{gris}#1}\par\vspace{0.15em}}
+\newcommand{\resp}{{\footnotesize\itshape\color{fillgray}[\,Desarrollen aquí\,]}\par\vspace{1.1em}}
+
+% Caja de información de la evaluación (escala de grises):
+\newtcolorbox{infobox}[1][Información de la evaluación]{colback=black!3,colframe=negro,
+  fonttitle=\bfseries,coltitle=white,title={#1},boxrule=0.6pt,arc=1pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,breakable}
+
+% Caja de conexión con evaluaciones previas (gris, sin color):
+\newtcolorbox{conexionbox}[1][Conexión con evaluaciones anteriores]{colback=black!6,colframe=gris,
+  fonttitle=\bfseries,coltitle=white,title={#1},boxrule=0.6pt,arc=1pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,breakable}
+
+% ===================== Datos del grupo (COMPLETAR) ==================
+\newcommand{\proyTitulo}{\textquestiondown{}En qué se diferencian quienes abandonan la carrera y quienes se titulan?}
+\newcommand{\proyIntegrantes}{Alejandro Poirier Gómez, Angelo Morales Serrano, José Fredes Acevedo y Valentina Carvajal Jacob (Grupo 6)}
+\newcommand{\proyDataset}{Predict Students' Dropout and Academic Success (UCI 697)}
+\newcommand{\proyDocente}{Jean Paul Maidana González}
+\newcommand{\proyFecha}{Diciembre de 2026}
+\newcommand{\proyRepo}{\url{https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+
+\begin{document}
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+\includegraphics[height=4.4cm]{logo_unab.png}\\[1.3cm]
+{\footnotesize\color{gris}\MakeUppercase{Magíster en Ciencia de Datos e Inteligencia Artificial}}\\[0.15cm]
+{\footnotesize\color{grisclaro}MCDI501: Estadística Computacional para la Toma de Decisiones}\\[2.0cm]
+{\Large\bfseries\color{negro} Evaluación Sumativa 2}\\[0.45cm]
+{\large\color{negro} Validación, simulación y remuestreo}\\[1.0cm]
+{\small\itshape\color{gris} Informe técnico grupal \textperiodcentered\ 20\,\%}
+\end{center}
+
+\vspace{1.6cm}
+\begin{flushleft}
+\setlength{\extrarowheight}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{negro}}l X@{}}
+Título del proyecto: & \proyTitulo \\
+Integrantes:         & \proyIntegrantes \\
+Dataset:             & \proyDataset \\
+Docente:             & \proyDocente \\
+Fecha:               & \proyFecha \\
+Repositorio GitHub:  & \proyRepo \\
+\end{tabularx}
+\end{flushleft}
+
+\clearpage
+\pagenumbering{arabic}
+\begin{infobox}
+\textbf{Fase del proyecto:} Validación, simulación y remuestreo\\
+\textbf{Modalidad:} Grupal (3--4 integrantes)\qquad\textbf{Ponderación:} 20\,\% de la nota final\\
+\textbf{Entregables:} Informe PDF (máx.\ 7 págs.) \ \textperiodcentered\ Notebook \texttt{.ipynb}\ \textperiodcentered\ Repositorio GitHub con carpetas S1 y S2\\
+\textbf{Resultado de aprendizaje (RA2):} aplicar simulación y remuestreo para validar inferencias bajo incertidumbre.\\
+\textbf{Indicadores:} ID2.1 (bootstrap, permutación y correlaciones), ID2.2 (Monte Carlo) e ID2.3 (sensibilidad y robustez).
+\end{infobox}
+
+\section{Propósito y datos}
+Este informe valida con remuestreo y simulación los resultados de la Sumativa 1 sobre los 3.630 estudiantes con desenlace conocido (1.421 abandonos y 2.209 titulaciones; se excluyen los 794 que seguían matriculados), con el 12\,\% de faltantes simulados en el puntaje de admisión y en la nota del primer semestre. Se recalcularon primero los resultados de la S1 y coinciden con lo publicado. Todo el cálculo usa la semilla 42, $B = 10.000$ remuestras o permutaciones y $R = 20.000$ iteraciones de Monte Carlo, y está documentado en el notebook de la S2 (Efron y Tibshirani, 1993). Los resultados validados quedan en un archivo aparte para la S3.
+
+\section{Bootstrap no paramétrico}
+Para seis parámetros (edad, admisión y nota medias, proporción de abandono, diferencia de medias de admisión y riesgo relativo de los aranceles) se remuestrearon los datos con reposición y se construyeron intervalos percentil y BCa (Efron, 1987), este último con corrección de sesgo y aceleración por jackknife. La implementación propia coincide con \texttt{scipy.stats.bootstrap} (diferencias menores que 0,11 errores estándar).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\refstepcounter{table}\label{tab:boot}
+\textbf{Tabla \thetable}\par
+\textit{Estimaciones e intervalos de confianza del 95\,\% por tres métodos}\par
+\smallskip
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xrccc@{}}
+\toprule
+Parámetro & Estimación & IC clásico & IC percentil & IC BCa \\
+\midrule
+Edad media & 23,46 & [23,21; 23,72] & [23,21; 23,72] & [23,21; 23,72] \\
+Admisión media & 127,17 & [126,67; 127,68] & [126,66; 127,67] & [126,66; 127,66] \\
+Nota 1.er sem. media & 10,61 & [10,43; 10,78] & [10,43; 10,78] & [10,43; 10,78] \\
+Proporción de abandono & 0,391 & [0,376; 0,407] & [0,376; 0,407] & [0,376; 0,407] \\
+Dif. medias admisión & $-$3,79 & [$-$4,84; $-$2,74] & [$-$4,82; $-$2,76] & [$-$4,81; $-$2,75] \\
+RR aranceles atrasados & 3,067 & [2,896; 3,247] & [2,899; 3,249] & [2,896; 3,245] \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize\textit{Nota.} Elaboración propia. $B = 10.000$. El IC clásico es $t$ para las medias, Wald para la proporción, Welch para la diferencia y Katz para el riesgo relativo.\par}
+\end{minipage}
+\end{center}
+
+Los tres métodos coinciden: el mayor desplazamiento entre el IC clásico y el bootstrap es de 0,08 errores estándar, el sesgo bootstrap no supera 0,03 y las correcciones son pequeñas ($|z_0| < 0{,}02$ y $|a| < 0{,}006$). Con $n = 3.630$ la media es casi simétrica (la asimetría de la media es $\gamma/\sqrt{n}$; para la edad, $2{,}0/\sqrt{3.630} \approx 0{,}03$), de modo que el teorema del límite central ya justifica el IC $t$. Los intervalos cuantifican el error de muestreo, pero no corrigen el sesgo de selección de usar una sola institución y excluir a los estudiantes aún matriculados.
+
+\begin{figure}[!t]
+\centering
+\refstepcounter{figure}\label{fig:boot}
+\textbf{Figura \thefigure}\par
+\textit{Distribución bootstrap y comparación con los IC clásicos}\par
+\smallskip
+\includegraphics[width=0.8\linewidth]{../fig_s2_bootstrap.png}
+\end{figure}
+
+\section{Pruebas de permutación}
+Se permutaron las etiquetas de grupo para obtener la distribución nula sin supuestos de normalidad. Se usó la $t$ de Welch estudentizada (Janssen, 1997), porque las varianzas difieren, y el $\chi^2$ de Yates con márgenes fijos para las tablas $2\times2$. El valor $p$ es $(b+1)/(B+1)$ (Phipson y Smyth, 2010) y nunca es cero.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\refstepcounter{table}\label{tab:perm}
+\textbf{Tabla \thetable}\par
+\textit{Valores $p$ paramétricos, de permutación y exactos de Fisher}\par
+\smallskip
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+Prueba & Estadístico & $p$ paramétrico & $p$ permutación & $p$ Fisher \\
+\midrule
+Welch (admisión) & $-$7,10 & $1,63\times10^{-12}$ & $1,00\times10^{-4}$ & -- \\
+$\chi^2$ aranceles & 706,96 & $9,19\times10^{-156}$ & $1,00\times10^{-4}$ & $9,27\times10^{-168}$ \\
+MCAR admisión & 0,19 & 0,662 & 0,639 & 0,638 \\
+MCAR nota 1.er sem. & 0,51 & 0,475 & 0,461 & 0,464 \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize\textit{Nota.} Elaboración propia. El $p$ de permutación mínimo es $1/10.001$; es una cota, no un valor exacto.\par}
+\end{minipage}
+\end{center}
+
+En la $t$ de Welch del puntaje de admisión y en el $\chi^2$ de los aranceles ninguna permutación alcanza el valor observado (el máximo $|t|$ permutado es 4,51 y el máximo $\chi^2$, 15,36), así que el $p$ queda en su cota de $1/10.001$; la conclusión coincide con la paramétrica. En las verificaciones MCAR la permutación (0,639 y 0,461) coincide con Fisher (0,638 y 0,464) y con el $p$ de la S1; el de Yates es algo más conservador. Se recomienda reportar el $p$ paramétrico junto con la permutación y usar Fisher o permutación en subgrupos pequeños (una carrera tiene solo 9 estudiantes).
+
+\begin{figure}[!t]
+\centering
+\refstepcounter{figure}\label{fig:perm}
+\textbf{Figura \thefigure}\par
+\textit{Distribuciones nulas por permutación}\par
+\smallskip
+\includegraphics[width=0.68\linewidth]{../fig_s2_permutacion.png}
+\end{figure}
+
+\section{Estabilidad de las correlaciones}
+Se tomaron cinco correlaciones de Spearman de la S1 y se remuestrearon filas completas, recalculando los rangos en cada remuestra, con $B = 10.000$. El IC clásico usa la transformación de Fisher (Fieller et al., 1957), con error estándar $\sqrt{1{,}06/(n-3)}$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\refstepcounter{table}\label{tab:corr}
+\textbf{Tabla \thetable}\par
+\textit{Correlaciones de Spearman con intervalos bootstrap del 95\,\%}\par
+\smallskip
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xcccc l@{}}
+\toprule
+Par & $\rho$ & IC percentil & CV & Mismo signo & Veredicto \\
+\midrule
+Aprobadas 1.er sem. -- abandono & $-$0,62 & [$-$0,64; $-$0,59] & 2,0\,\% & 100,0\,\% & Robusta \\
+Edad -- abandono & 0,32 & [0,28; 0,34] & 5,0\,\% & 100,0\,\% & Robusta \\
+Admisión -- abandono & $-$0,13 & [$-$0,16; $-$0,09] & 13,7\,\% & 100,0\,\% & Estable, débil \\
+Aprobadas 1.er -- 2.º sem. & 0,91 & [0,90; 0,92] & 0,5\,\% & 100,0\,\% & Robusta \\
+Inflación -- abandono & 0,03 & [$-$0,01; 0,06] & 65,6\,\% & 93,9\,\% & Inestable \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize\textit{Nota.} Elaboración propia. CV es el error estándar bootstrap sobre $|\rho|$. ``Débil'' significa $|\rho| < 0{,}2$.\par}
+\end{minipage}
+\end{center}
+
+Tres correlaciones son robustas: las aprobadas del primer semestre con el abandono ($-0{,}62$), la edad ($+0{,}32$) y las aprobadas entre semestres ($+0{,}91$), con el mismo signo en el 100\,\% de las remuestras. La de admisión ($-0{,}13$) es estable pero débil, y la de la inflación ($+0{,}03$) es inestable: su IC incluye el 0 y solo el 93,9\,\% de las remuestras conserva el signo. Para $\rho = 0{,}91$ el IC de Fisher es un 37\,\% más angosto que el bootstrap, porque los conteos tienen muchos empates. Esa correlación anticipa colinealidad en los modelos de la S3.
+
+\begin{figure}[!t]
+\centering
+\refstepcounter{figure}\label{fig:corr}
+\textbf{Figura \thefigure}\par
+\textit{Estabilidad de las correlaciones de Spearman}\par
+\smallskip
+\includegraphics[width=0.8\linewidth]{../fig_s2_correlaciones.png}
+\end{figure}
+
+\section{Simulación Monte Carlo}
+Se simuló una cohorte de 400 estudiantes (unos 4.424 en 11 años de ingreso) con $R = 20.000$ iteraciones, usando solo parámetros de la S1 y dos modelos: A, con la fracción de estudiantes con atraso y la tasa de abandono con y sin atraso; y B, con los tres tramos de asignaturas aprobadas del primer semestre (composición con distribución de Dirichlet y una tasa por tramo). En cada iteración los parámetros se extraen de su normal de Wald truncada a $[0,1]$ y luego se simula la cohorte.
+
+Ambos modelos reproducen la tasa de la S1 (39,2\,\% y 39,1\,\%; error de Monte Carlo de 0,02 puntos). Sin embargo, el 95\,\% de las cohortes queda entre 34,25\,\% y 44,25\,\% (modelo A), una banda mucho más ancha que el IC de la S1: solo el 45\,\% de las cohortes cae dentro de él. La razón es que una cohorte finita suma su propio azar: el 92\,\% de la varianza (90\,\% en el modelo B) se debe a ese azar y no a la incertidumbre de los parámetros. La probabilidad de superar el 45\,\% es de 1,5\,\% (A) y 1,2\,\% (B), y la de llegar al 43\,\% o más, de 7,5\,\% y 7,2\,\%. La media acumulada converge hacia 1.000 iteraciones; para estimarla con un error de 0,1 punto bastan unas 2.500.
+
+\begin{figure}[!t]
+\centering
+\refstepcounter{figure}\label{fig:mc}
+\textbf{Figura \thefigure}\par
+\textit{Simulación Monte Carlo y convergencia}\par
+\smallskip
+\includegraphics[width=0.72\linewidth]{../fig_s2_montecarlo.png}
+\end{figure}
+
+\textbf{Sensibilidad.} El tramo de 0 a 3 asignaturas aprobadas aporta el 64\,\% de los abandonos esperados. El parámetro más influyente sobre $P(\text{tasa} \ge 45\,\%)$ es la tasa de abandono de quienes están al día, que va de 0,15\,\% a 3,87\,\% entre los extremos de su IC, y el atraso pesa menos porque afecta a pocos estudiantes (13,4\,\%). Cada punto porcentual de estudiantes con atraso suma unos 0,63 puntos a la tasa. En un escenario de apoyo en que el 20\,\% del tramo de 0 a 3 pasa al de 4 a 5, la tasa esperada baja a 36,2\,\%; es un límite optimista y no causal.
+
+\begin{figure}[!t]
+\centering
+\refstepcounter{figure}\label{fig:sens}
+\textbf{Figura \thefigure}\par
+\textit{Sensibilidad de la simulación}\par
+\smallskip
+\includegraphics[width=0.9\linewidth]{../fig_s2_sensibilidad.png}
+\end{figure}
+
+\section{Robustez frente a atípicos, supuestos y faltantes}
+\textbf{Jackknife e influencia.} Los errores estándar clásico, bootstrap y jackknife coinciden dentro de $\pm1\,\%$ y el sesgo jackknife es 0. La influencia se concentra en los 389 estudiantes de 35 años o más: elevan la edad media de 21,21 a 23,46 (la mediana es 20); sin ellos, la diferencia de admisión ($-3{,}83$), el riesgo relativo (3,21) y la correlación de las aprobadas ($-0{,}60$) se mantienen.
+
+\textbf{Atípicos y estimadores robustos.} La diferencia de admisión se sostiene sin atípicos ($t=-7{,}59$), con Yuen ($t=-6{,}54$; Yuen, 1974) y con Mann-Whitney ($p=1{,}9\times10^{-13}$), aunque el efecto es pequeño ($d=-0{,}26$; la probabilidad de que un desertor tenga menor puntaje que un titulado es 0,577). Los 554 ceros de la nota del primer semestre significan ``sin nota'': sin ellos la media sube de 10,61 a 12,83 y la correlación con el abandono baja de $-0{,}52$ a $-0{,}34$. Si la celda de 29 titulados con atraso se duplicara, el riesgo relativo bajaría de 3,07 a 2,89.
+
+\textbf{Datos sintéticos y faltantes.} El error de tipo I de Welch queda entre 0,046 y 0,053 con distribuciones Normal, Gamma, $t$ de 3 grados de libertad y empírica; su potencia para $d=0{,}26$ es de 25\,\% a 30\,\% con 50 por grupo y de 74\,\% a 77\,\% con 200. La cobertura del IC $t$ de la edad es 90,3\,\%, 93,5\,\% y 94,6\,\% con $n=$ 20, 50 y 100. Con MCAR el análisis de casos completos no tiene sesgo; con MNAR (faltan más los puntajes bajos) la media de admisión se sesga $+1{,}39$ puntos y la diferencia entre grupos $+0{,}53$.
+
+\begin{figure}[!t]
+\centering
+\refstepcounter{figure}\label{fig:rob}
+\textbf{Figura \thefigure}\par
+\textit{Robustez frente a atípicos, supuestos y datos faltantes}\par
+\smallskip
+\includegraphics[width=0.8\linewidth]{../fig_s2_robustez.png}
+\end{figure}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\refstepcounter{table}\label{tab:sint}
+\textbf{Tabla \thetable}\par
+\textit{Síntesis crítica de los hallazgos de la Sumativa 1}\par
+\smallskip
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}Xl@{}}
+\toprule
+Hallazgo & Evidencia & Veredicto \\
+\midrule
+Proporción de abandono (39,1\,\%) & Los IC coinciden; jackknife sin sesgo & Robusto \\
+Admisión media (127,2) & IC estables; 58 atípicos de 3.194 & Robusto \\
+Edad media (23,46) & Sin los 389 de 35+: 21,21; mediana 20 & Con matices \\
+Nota media del 1.er sem. (10,61) & 554 ceros; sin ellos 12,83; $\rho$ de $-0{,}52$ a $-0{,}34$ & Cautela \\
+Diferencia de admisión ($-3{,}79$) & Sigue con Yuen y Mann-Whitney; $d=-0{,}26$; MNAR sesga $+0{,}53$ & Con matices \\
+Riesgo relativo de aranceles (3,07) & Con la celda de 29 duplicada: 2,89; asociación, no causa & Con matices \\
+Correlaciones (aprobadas, edad) & Tres de cinco robustas; admisión débil & Robusto \\
+Inflación--abandono (0,025) & IC con 0; 93,9\,\% con el mismo signo & Cautela \\
+Variabilidad de cohortes & Solo 45\,\% de cohortes dentro del IC de la S1 & Con matices \\
+Imputación de faltantes & MNAR sesga la media en $+1{,}39$ & Cautela \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize\textit{Nota.} Elaboración propia. ``Con matices'': la conclusión se mantiene con una salvedad concreta. ``Cautela'': depende de decisiones sobre el dato.\par}
+\end{minipage}
+\end{center}
+
+\section{Preparación para la Sumativa 3}
+Los resultados validados (tablas completas y recomendaciones) están en \texttt{resultados\_validados.md} y en la carpeta \texttt{resultados/} de \texttt{sumativa-2/}. Para la S3 se recomienda: (1) priorizar como predictores las aprobadas de ambos semestres, la edad y los aranceles, y tratar el puntaje de admisión como un predictor débil; (2) controlar la colinealidad entre las aprobadas de ambos semestres; (3) codificar la nota 0 como ``sin nota''; (4) evaluar la imputación bajo MAR y MNAR; (5) reportar intervalos bootstrap de las métricas; y (6) tener presente la baja potencia en subgrupos y que los hallazgos son asociaciones: el atraso en los aranceles puede ser consecuencia del abandono.
+
+\subsection*{Notebook, repositorio y uso de inteligencia artificial}
+\begin{itemize}[nosep]
+    \item \href{https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil/blob/main/sumativa-2/Sumativa2_Validacion_Remuestreo.ipynb}{Notebook de la Sumativa 2} y \href{https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil}{repositorio del Grupo 6}.
+\end{itemize}
+Durante el proyecto, el equipo utilizó Claude (Anthropic) para estudiar contenidos técnicos y apoyar el desarrollo y la documentación del código, y Gemini (Google) y ChatGPT (OpenAI) para revisar la redacción. Los integrantes revisaron y verificaron los resultados.
+
+\section{Referencias}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{0.35em}\small
+\hangindent=1.27cm\hangafter=1 Efron, B. (1987). Better bootstrap confidence intervals. \textit{Journal of the American Statistical Association, 82}(397), 171--185.\par
+\hangindent=1.27cm\hangafter=1 Efron, B., \& Tibshirani, R. J. (1993). \textit{An introduction to the bootstrap}. Chapman \& Hall.\par
+\hangindent=1.27cm\hangafter=1 Fieller, E. C., Hartley, H. O., \& Pearson, E. S. (1957). Tests for rank correlation coefficients. I. \textit{Biometrika, 44}(3--4), 470--481.\par
+\hangindent=1.27cm\hangafter=1 Janssen, A. (1997). Studentized permutation tests for non-i.i.d. hypotheses and the generalized Behrens-Fisher problem. \textit{Statistics \& Probability Letters, 36}(1), 9--21.\par
+\hangindent=1.27cm\hangafter=1 Phipson, B., \& Smyth, G. K. (2010). Permutation p-values should never be zero. \textit{Statistical Applications in Genetics and Molecular Biology, 9}(1), Article 39.\par
+\hangindent=1.27cm\hangafter=1 Realinho, V., Machado, J., Baptista, L., \& Martins, M. V. (2022). Predicting student dropout and academic success. \textit{Data, 7}(11), Article 146. \url{https://doi.org/10.3390/data7110146}\par
+\hangindent=1.27cm\hangafter=1 Welch, B. L. (1947). The generalization of ``Student's'' problem when several different population variances are involved. \textit{Biometrika, 34}(1--2), 28--35.\par
+\hangindent=1.27cm\hangafter=1 Yuen, K. K. (1974). The two-sample trimmed $t$ for unequal population variances. \textit{Biometrika, 61}(1), 165--170.\par}
+
+\end{document}

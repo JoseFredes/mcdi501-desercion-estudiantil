@@ -1,0 +1,11 @@
+hallazgo,evidencia,veredicto
+"Proporción de abandono (39,1 %)","IC clásico, percentil y BCa coinciden; jackknife sin sesgo; el MC da 39,2 %",Robusto
+"Puntaje medio de admisión (127,2)",IC estables entre métodos; sin atípicos relevantes (58 de 3.194),Robusto
+"Edad media (23,46)","IC estable, pero la media la arrastran los 389 estudiantes de 35+: sin ellos 21,21; mediana 20",Robusto con matices
+"Nota media del 1.er semestre (10,61)","554 ceros equivalen a «sin nota»: sin ellos 12,83; Spearman con el abandono pasa de -0,52 a -0,34",Requiere cautela
+"Diferencia de admisión (−3,79)","Rechazo con Welch, sin atípicos, Yuen, Mann-Whitney y permutación; efecto pequeño (d = -0,26); el MNAR sesga +0,53",Robusto con matices
+"Riesgo relativo de aranceles (3,07)","p de permutación mínimo y Fisher coinciden; con la celda de 29 duplicada baja a 2,89; sin 35+ sube a 3,21; asociación, no causa",Robusto con matices
+"Correlaciones (aprobadas, edad, aprobadas 1.º–2.º)",Tres de cinco son robustas (CV menor que 5 %); admisión estable pero débil,Robusto
+"Correlación inflación–abandono (0,025)",IC con 0; solo 94 % de remuestras con el mismo signo,Requiere cautela
+Variabilidad de cohortes (Monte Carlo),"El 95 % de las cohortes de 400 queda entre 34,25 % y 44,25 %; solo 45 % cae dentro del IC de la S1",Robusto con matices
+Imputación de faltantes,"MCAR no sesga; MNAR sesga la media en +1,39 puntos",Requiere cautela

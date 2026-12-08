@@ -1,0 +1,25 @@
+distribucion,n_por_grupo,hipotesis,tasa_rechazo
+Normal,50,H0,0.0487
+Normal,50,H1,0.2545
+Normal,200,H0,0.0503
+Normal,200,H1,0.7435
+Normal,3194,H0,0.0501
+Normal,3194,H1,1
+Gamma (asimetría 1),50,H0,0.0492
+Gamma (asimetría 1),50,H1,0.26
+Gamma (asimetría 1),200,H0,0.0503
+Gamma (asimetría 1),200,H1,0.7444
+Gamma (asimetría 1),3194,H0,0.053
+Gamma (asimetría 1),3194,H1,1
+t de 3 gl,50,H0,0.0462
+t de 3 gl,50,H1,0.2993
+t de 3 gl,200,H0,0.047
+t de 3 gl,200,H1,0.7655
+t de 3 gl,3194,H0,0.0499
+t de 3 gl,3194,H1,1
+Empírica (admisión),50,H0,0.051
+Empírica (admisión),50,H1,0.249
+Empírica (admisión),200,H0,0.0493
+Empírica (admisión),200,H1,0.7413
+Empírica (admisión),3194,H0,0.0506
+Empírica (admisión),3194,H1,1

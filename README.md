@@ -63,9 +63,15 @@ sumativa-1/
   fig_*.png                       figuras generadas por el notebook
 report/
   informe.md, informe.pdf         informe técnico de la Sumativa 1
+sumativa-2/
+  Sumativa2_Validacion_Remuestreo.ipynb   bootstrap, permutación, Monte Carlo y robustez (Sumativa 2)
+  fig_s2_*.png                    figuras generadas por el notebook
+  resultados/                     tablas completas en CSV
+  resultados_validados.md         resultados validados y recomendaciones para la Sumativa 3
+  informe/                        informe técnico de la Sumativa 2 (informe_s2.tex y .pdf)
 ```
  
-Las carpetas de la Sumativa 2 y la Sumativa 3 se agregarán a medida que avance el curso.
+La carpeta de la Sumativa 3 se agregará a medida que avance el curso.
  
 ## Cómo reproducir
  
@@ -98,8 +104,32 @@ Necesitas **Python 3.10 o superior** y **Git**.
    jupyter lab
    ```
  
-6. Abrir `formativa-1/Formativa1_Desercion_Codigo.ipynb` o `sumativa-1/Sumativa1_Desercion_Codigo.ipynb` y ejecutar *Kernel → Restart Kernel and Run All Cells*.
+6. Abrir `formativa-1/Formativa1_Desercion_Codigo.ipynb` o `sumativa-1/Sumativa1_Desercion_Codigo.ipynb` o `sumativa-2/Sumativa2_Validacion_Remuestreo.ipynb` y ejecutar *Kernel → Restart Kernel and Run All Cells*.
    La primera ejecución crea los archivos de `data/processed/` y regenera las figuras `fig_*.png`.
+
+### Sumativa 2
+
+| Sección del notebook | Método |
+|---|---|
+| 0 | Carga y trazabilidad: se recalculan los resultados de la S1 |
+| 1 | Bootstrap no paramétrico (IC percentil y BCa) de 6 parámetros |
+| 2 | Pruebas de permutación (Welch, χ² y verificaciones MCAR) |
+| 3 | Estabilidad de 5 correlaciones de Spearman con bootstrap |
+| 4 | Simulación Monte Carlo de una cohorte y análisis de sensibilidad |
+| 5 | Robustez: jackknife, atípicos, datos sintéticos y mecanismos de faltantes |
+| 6 | Exportación de resultados validados para la S3 |
+
+Para ejecutar el notebook sin abrir Jupyter (tarda cerca de un minuto):
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace sumativa-2/Sumativa2_Validacion_Remuestreo.ipynb
+```
+
+Para compilar el informe (desde `sumativa-2/informe/`, con `pdflatex` o `tectonic`):
+
+```bash
+pdflatex informe_s2.tex
+```
 
 ## Cómo trabajamos
  
